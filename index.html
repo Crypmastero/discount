@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CashBackHub - Get Cash Back on Top Brands</title>
+    <title>Rakuten: Cash Back on 3,500+ Stores</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0071ce;
-            --primary-dark: #005ba1;
-            --secondary: #ff5a5f;
+            --rakuten-blue: #0038a8;
+            --rakuten-red: #bf0d3e;
+            --rakuten-light-blue: #0066cc;
             --light: #f8f9fa;
             --dark: #212529;
             --gray: #6c757d;
@@ -58,14 +58,10 @@
         .logo {
             display: flex;
             align-items: center;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
         }
 
-        .logo i {
-            margin-right: 8px;
+        .logo img {
+            height: 32px;
         }
 
         .search-bar {
@@ -111,17 +107,17 @@
 
         .btn-outline {
             background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary);
+            border: 1px solid var(--rakuten-blue);
+            color: var(--rakuten-blue);
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: var(--rakuten-blue);
             color: white;
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            background: #002d87;
         }
 
         .btn-outline:hover {
@@ -146,15 +142,51 @@
             color: var(--dark);
             font-weight: 500;
             font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .nav-links a:hover {
-            color: var(--primary);
+            color: var(--rakuten-blue);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            z-index: 1;
+            border-radius: var(--radius);
+            padding: 10px 0;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--dark);
+            padding: 10px 20px;
+            text-decoration: none;
+            display: block;
+            font-weight: normal;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--light);
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--primary), #004a8f);
+            background: linear-gradient(135deg, var(--rakuten-blue), #004a8f);
             color: white;
             padding: 60px 0;
             text-align: center;
@@ -179,7 +211,7 @@
 
         .btn-light {
             background: white;
-            color: var(--primary);
+            color: var(--rakuten-blue);
         }
 
         .btn-light:hover {
@@ -216,7 +248,7 @@
         .step-icon {
             width: 80px;
             height: 80px;
-            background: var(--primary);
+            background: var(--rakuten-blue);
             color: white;
             border-radius: 50%;
             display: flex;
@@ -269,7 +301,7 @@
         }
 
         .cashback-badge {
-            background: var(--secondary);
+            background: var(--rakuten-red);
             color: white;
             padding: 5px 10px;
             border-radius: 20px;
@@ -310,7 +342,7 @@
 
         .deal-store {
             font-weight: 600;
-            color: var(--primary);
+            color: var(--rakuten-blue);
             margin-bottom: 10px;
         }
 
@@ -323,6 +355,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 60px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 30px;
+            color: var(--rakuten-blue);
+            margin-bottom: 15px;
         }
 
         /* App Download */
@@ -451,6 +514,30 @@
                 flex-direction: column;
             }
         }
+
+        /* Additional styles for Rakuten-specific elements */
+        .rakuten-cash {
+            color: var(--rakuten-red);
+            font-weight: bold;
+        }
+
+        .browser-extension {
+            background: #f0f8ff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .extension-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .refer-friend {
+            background: linear-gradient(135deg, var(--rakuten-red), #d32f2f);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -459,11 +546,10 @@
         <div class="container">
             <div class="header-top">
                 <a href="#" class="logo">
-                    <i class="fas fa-piggy-bank"></i>
-                    CashBackHub
+                    <img src="https://www.rakuten.com/assets/images/rakuten-logo.svg" alt="Rakuten">
                 </a>
                 <div class="search-bar">
-                    <input type="text" placeholder="Search stores, brands, or categories...">
+                    <input type="text" placeholder="Search 3,500+ stores">
                     <button><i class="fas fa-search"></i></button>
                 </div>
                 <div class="auth-buttons">
@@ -473,9 +559,36 @@
             </div>
             <nav class="nav-main">
                 <ul class="nav-links">
-                    <li><a href="#">Stores</a></li>
-                    <li><a href="#">Deals</a></li>
-                    <li><a href="#">Categories</a></li>
+                    <li class="dropdown">
+                        <a href="#">Stores <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">All Stores</a>
+                            <a href="#">Top Cash Back Stores</a>
+                            <a href="#">Increased Cash Back</a>
+                            <a href="#">Grocery Stores</a>
+                            <a href="#">Travel</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">Deals <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">All Deals</a>
+                            <a href="#">Hot Deals</a>
+                            <a href="#">Bonus Offers</a>
+                            <a href="#">Free Shipping</a>
+                        </div>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#">Fashion</a>
+                            <a href="#">Electronics</a>
+                            <a href="#">Home & Garden</a>
+                            <a href="#">Travel</a>
+                            <a href="#">Food & Dining</a>
+                            <a href="#">Health & Beauty</a>
+                        </div>
+                    </li>
                     <li><a href="#">Refer a Friend</a></li>
                     <li><a href="#">Help</a></li>
                 </ul>
@@ -489,8 +602,8 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Get Cash Back on Your Favorite Brands</h1>
-            <p>Join millions of members who earn cash back at 3,500+ stores in the US and Canada</p>
+            <h1>Get Cash Back on 3,500+ Stores</h1>
+            <p>Join millions who shop at their favorite stores and earn cash back with Rakuten</p>
             <div class="hero-buttons">
                 <button class="btn btn-light">Join Now - It's Free</button>
                 <button class="btn btn-outline" style="color: white; border-color: white;">How It Works</button>
@@ -501,23 +614,34 @@
     <!-- How It Works -->
     <section class="how-it-works">
         <div class="container">
-            <h2 class="section-title">How CashBackHub Works</h2>
+            <h2 class="section-title">How Rakuten Works</h2>
             <div class="steps">
                 <div class="step">
                     <div class="step-icon">1</div>
                     <h3>Join Free</h3>
-                    <p>Sign up for a free account in less than 30 seconds</p>
+                    <p>Sign up for a free Rakuten account</p>
                 </div>
                 <div class="step">
                     <div class="step-icon">2</div>
-                    <h3>Shop Through Us</h3>
-                    <p>Click through to your favorite stores or use our browser extension</p>
+                    <h3>Shop Through Rakuten</h3>
+                    <p>Click through Rakuten to your favorite stores or use our browser extension</p>
                 </div>
                 <div class="step">
                     <div class="step-icon">3</div>
                     <h3>Get Cash Back</h3>
-                    <p>Earn a percentage of your purchase back in cash</p>
+                    <p>Earn a percentage of your purchase back in cash or rewards</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browser Extension -->
+    <section class="browser-extension">
+        <div class="container">
+            <div class="extension-content">
+                <h2>Never Miss Cash Back Again</h2>
+                <p>Add the Rakuten button to your browser and get automatic cash back alerts</p>
+                <button class="btn btn-primary" style="margin-top: 20px;">Add to Browser</button>
             </div>
         </div>
     </section>
@@ -536,6 +660,13 @@
                 </div>
                 <div class="store-card">
                     <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Walmart_Logo.svg/2560px-Walmart_Logo.svg.png" alt="Walmart">
+                    </div>
+                    <h3>Walmart</h3>
+                    <div class="cashback-badge">Up to 5% Cash Back</div>
+                </div>
+                <div class="store-card">
+                    <div class="store-logo">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Apple_logo_black.svg/1200px-Apple_logo_black.svg.png" alt="Apple">
                     </div>
                     <h3>Apple</h3>
@@ -543,10 +674,17 @@
                 </div>
                 <div class="store-card">
                     <div class="store-logo">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Walmart_Logo.svg/2560px-Walmart_Logo.svg.png" alt="Walmart">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/H%26M-Logo.svg/1280px-H%26M-Logo.svg.png" alt="H&M">
                     </div>
-                    <h3>Walmart</h3>
-                    <div class="cashback-badge">Up to 5% Cash Back</div>
+                    <h3>H&M</h3>
+                    <div class="cashback-badge">Up to 8% Cash Back</div>
+                </div>
+                <div class="store-card">
+                    <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Staples_logo.svg/1280px-Staples_logo.svg.png" alt="Staples">
+                    </div>
+                    <h3>Staples</h3>
+                    <div class="cashback-badge">Up to 7% Cash Back</div>
                 </div>
                 <div class="store-card">
                     <div class="store-logo">
@@ -554,6 +692,63 @@
                     </div>
                     <h3>Starbucks</h3>
                     <div class="cashback-badge">Up to 8% Cash Back</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Fashion</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home & Garden</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Travel</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Food & Dining</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health & Beauty</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Entertainment</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Automotive</h3>
                 </div>
             </div>
         </div>
@@ -601,12 +796,21 @@
         </div>
     </section>
 
+    <!-- Refer a Friend -->
+    <section class="refer-friend">
+        <div class="container">
+            <h2>Refer a Friend, Get $30</h2>
+            <p>Invite friends to join Rakuten and you'll both get $30 when they make their first qualifying purchase</p>
+            <button class="btn btn-light" style="margin-top: 20px;">Refer Friends</button>
+        </div>
+    </section>
+
     <!-- App Download -->
     <section class="app-download">
         <div class="container">
             <div class="app-content">
                 <h2>Get Cash Back On The Go</h2>
-                <p>Download our mobile app to never miss a cash back opportunity</p>
+                <p>Download the Rakuten app to shop and earn cash back from anywhere</p>
                 <div class="app-buttons">
                     <a href="#" class="app-btn">
                         <i class="fab fa-apple fa-2x"></i>
@@ -632,7 +836,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>CashBackHub</h3>
+                    <h3>Rakuten</h3>
                     <ul class="footer-links">
                         <li><a href="#">About Us</a></li>
                         <li><a href="#">Careers</a></li>
@@ -668,7 +872,7 @@
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 CashBackHub. All rights reserved.</p>
+                <p>&copy; 2023 Rakuten.com. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -691,6 +895,16 @@
         // Join Now button functionality
         document.querySelector('.hero-buttons .btn-light').addEventListener('click', function() {
             alert('Redirecting to sign up page...');
+        });
+
+        // Refer a Friend button
+        document.querySelector('.refer-friend .btn-light').addEventListener('click', function() {
+            alert('Redirecting to referral page...');
+        });
+
+        // Browser extension button
+        document.querySelector('.browser-extension .btn-primary').addEventListener('click', function() {
+            alert('Redirecting to browser extension installation...');
         });
     </script>
 </body>
