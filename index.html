@@ -3,546 +3,597 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DealFinder - Discounts & Vouchers for US & Canada</title>
+    <title>CashBackHub - Get Cash Back on Top Brands</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #2c3e50;
-            --success: #2ecc71;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --primary: #0071ce;
+            --primary-dark: #005ba1;
+            --secondary: #ff5a5f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border: #dee2e6;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #f9f9f9;
-            color: #333;
+            background-color: #f5f7fa;
+            color: var(--dark);
             line-height: 1.6;
         }
-        
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
-            box-shadow: var(--shadow);
-        }
-        
+
         .container {
-            width: 90%;
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
+            padding: 0 15px;
         }
-        
-        .header-content {
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
+            padding: 15px 0;
         }
-        
+
         .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
             display: flex;
             align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
         }
-        
+
         .logo i {
-            margin-right: 10px;
-            font-size: 2rem;
+            margin-right: 8px;
         }
-        
-        nav ul {
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+        }
+
+        .nav-main {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-links {
             display: flex;
             list-style: none;
+            gap: 25px;
         }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
+
+        .nav-links a {
             text-decoration: none;
+            color: var(--dark);
             font-weight: 500;
-            transition: color 0.3s;
+            font-size: 15px;
         }
-        
-        nav ul li a:hover {
-            color: var(--light);
+
+        .nav-links a:hover {
+            color: var(--primary);
         }
-        
+
+        /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
+            background: linear-gradient(135deg, var(--primary), #004a8f);
             color: white;
-            padding: 4rem 0;
+            padding: 60px 0;
             text-align: center;
         }
-        
+
         .hero h1 {
             font-size: 2.5rem;
-            margin-bottom: 1rem;
+            margin-bottom: 20px;
         }
-        
+
         .hero p {
             font-size: 1.2rem;
             max-width: 700px;
-            margin: 0 auto 2rem;
+            margin: 0 auto 30px;
         }
-        
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
         }
-        
-        .search-box {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            box-shadow: var(--shadow);
-        }
-        
-        .search-btn {
-            position: absolute;
-            right: 5px;
-            top: 5px;
-            background: var(--secondary);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        
-        .search-btn:hover {
-            background: #2980b9;
-        }
-        
-        .categories {
-            padding: 2rem 0;
+
+        .btn-light {
             background: white;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 2rem;
             color: var(--primary);
         }
-        
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 1rem;
-        }
-        
-        .category-card {
+
+        .btn-light:hover {
             background: var(--light);
-            border-radius: 8px;
-            padding: 1.5rem 1rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
             text-align: center;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .category-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-        
-        .category-card i {
+            margin-bottom: 40px;
             font-size: 2rem;
-            color: var(--secondary);
-            margin-bottom: 0.5rem;
+            color: var(--dark);
         }
-        
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            background: var(--light);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Featured Stores */
+        .featured-stores {
+            padding: 60px 0;
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .store-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .store-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .store-logo {
+            height: 60px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .store-logo img {
+            max-height: 100%;
+            max-width: 100%;
+        }
+
+        .cashback-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Deals Section */
         .deals {
-            padding: 3rem 0;
+            padding: 60px 0;
+            background: white;
         }
-        
-        .deal-grid {
+
+        .deals-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 25px;
         }
-        
+
         .deal-card {
             background: white;
-            border-radius: 8px;
+            border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow);
-            transition: transform 0.3s;
         }
-        
-        .deal-card:hover {
-            transform: translateY(-5px);
-        }
-        
+
         .deal-image {
             height: 180px;
             background-size: cover;
             background-position: center;
         }
-        
+
         .deal-content {
-            padding: 1.5rem;
+            padding: 20px;
         }
-        
-        .deal-brand {
-            font-weight: bold;
+
+        .deal-store {
+            font-weight: 600;
             color: var(--primary);
-            margin-bottom: 0.5rem;
+            margin-bottom: 10px;
         }
-        
-        .deal-title {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
+
+        .deal-description {
+            margin-bottom: 15px;
+            font-size: 15px;
         }
-        
-        .deal-code {
-            background: var(--light);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-family: monospace;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        
-        .deal-code:hover {
-            background: #dfe6e9;
-        }
-        
-        .deal-expiry {
-            color: #7f8c8d;
-            font-size: 0.9rem;
-        }
-        
+
         .deal-actions {
             display: flex;
             justify-content: space-between;
-            margin-top: 1rem;
+            align-items: center;
         }
-        
-        .btn {
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background 0.3s;
-        }
-        
-        .btn-primary {
-            background: var(--secondary);
+
+        /* App Download */
+        .app-download {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
             color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #2980b9;
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--secondary);
-            color: var(--secondary);
-        }
-        
-        .btn-outline:hover {
-            background: var(--secondary);
-            color: white;
-        }
-        
-        .popular-brands {
-            padding: 3rem 0;
-            background: white;
-        }
-        
-        .brand-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .brand-card {
-            background: var(--light);
-            border-radius: 8px;
-            padding: 1.5rem;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        
-        .brand-card:hover {
-            transform: scale(1.05);
-        }
-        
-        .brand-card img {
-            max-width: 100%;
-            height: 60px;
-            object-fit: contain;
-        }
-        
-        footer {
-            background: var(--primary);
-            color: white;
-            padding: 3rem 0 1rem;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-column h3 {
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-        }
-        
-        .footer-column ul {
-            list-style: none;
-        }
-        
-        .footer-column ul li {
-            margin-bottom: 0.8rem;
-        }
-        
-        .footer-column ul li a {
-            color: #bdc3c7;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-column ul li a:hover {
-            color: white;
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #34495e;
-            color: #bdc3c7;
-            font-size: 0.9rem;
-        }
-        
-        .newsletter {
-            background: var(--secondary);
-            color: white;
-            padding: 3rem 0;
+            padding: 60px 0;
             text-align: center;
         }
-        
-        .newsletter-content {
+
+        .app-content {
             max-width: 600px;
             margin: 0 auto;
         }
-        
-        .newsletter-form {
+
+        .app-buttons {
             display: flex;
-            margin-top: 1.5rem;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
         }
-        
-        .newsletter-input {
-            flex: 1;
-            padding: 1rem;
-            border: none;
-            border-radius: 4px 0 0 4px;
-            font-size: 1rem;
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--dark);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
         }
-        
-        .newsletter-btn {
-            background: var(--primary);
+
+        /* Footer */
+        footer {
+            background: var(--dark);
             color: white;
-            border: none;
-            padding: 0 1.5rem;
-            border-radius: 0 4px 4px 0;
-            cursor: pointer;
-            transition: background 0.3s;
+            padding: 60px 0 20px;
         }
-        
-        .newsletter-btn:hover {
-            background: #1a252f;
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
         }
-        
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 18px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 14px;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .header-content {
+            .header-top {
                 flex-direction: column;
-                text-align: center;
+                gap: 15px;
             }
-            
-            nav ul {
-                margin-top: 1rem;
-                justify-content: center;
+
+            .search-bar {
+                margin: 10px 0;
+                max-width: 100%;
             }
-            
-            nav ul li {
-                margin: 0 0.5rem;
+
+            .nav-main {
+                overflow-x: auto;
+                padding-bottom: 10px;
             }
-            
+
+            .steps {
+                flex-direction: column;
+            }
+
             .hero h1 {
                 font-size: 2rem;
             }
-            
-            .category-grid {
-                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+
+            .hero p {
+                font-size: 1rem;
             }
-            
-            .deal-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            }
-            
-            .brand-grid {
-                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            }
-            
-            .newsletter-form {
+
+            .hero-buttons {
                 flex-direction: column;
+                align-items: center;
             }
-            
-            .newsletter-input {
-                border-radius: 4px;
-                margin-bottom: 0.5rem;
-            }
-            
-            .newsletter-btn {
-                border-radius: 4px;
-                padding: 1rem;
+
+            .app-buttons {
+                flex-direction: column;
             }
         }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Header -->
     <header>
         <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-tags"></i>
-                    <span>DealFinder</span>
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <i class="fas fa-piggy-bank"></i>
+                    CashBackHub
+                </a>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search stores, brands, or categories...">
+                    <button><i class="fas fa-search"></i></button>
                 </div>
-                <nav>
-                    <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">All Deals</a></li>
-                        <li><a href="#">Stores</a></li>
-                        <li><a href="#">Categories</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Sign In</button>
+                    <button class="btn btn-primary">Join Now</button>
+                </div>
             </div>
+            <nav class="nav-main">
+                <ul class="nav-links">
+                    <li><a href="#">Stores</a></li>
+                    <li><a href="#">Deals</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Refer a Friend</a></li>
+                    <li><a href="#">Help</a></li>
+                </ul>
+                <div class="nav-account">
+                    <a href="#"><i class="fas fa-gift"></i> My Cash Back</a>
+                </div>
+            </nav>
         </div>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Find the Best Discounts & Vouchers</h1>
-            <p>Save money on top brands across the United States and Canada with our exclusive deals and promo codes</p>
-            <div class="search-container">
-                <input type="text" class="search-box" placeholder="Search for brands, products, or categories...">
-                <button class="search-btn"><i class="fas fa-search"></i> Search</button>
+            <h1>Get Cash Back on Your Favorite Brands</h1>
+            <p>Join millions of members who earn cash back at 3,500+ stores in the US and Canada</p>
+            <div class="hero-buttons">
+                <button class="btn btn-light">Join Now - It's Free</button>
+                <button class="btn btn-outline" style="color: white; border-color: white;">How It Works</button>
             </div>
         </div>
     </section>
 
-    <section class="categories">
+    <!-- How It Works -->
+    <section class="how-it-works">
         <div class="container">
-            <h2 class="section-title">Browse by Category</h2>
-            <div class="category-grid">
-                <div class="category-card">
-                    <i class="fas fa-tshirt"></i>
-                    <h3>Fashion</h3>
+            <h2 class="section-title">How CashBackHub Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Join Free</h3>
+                    <p>Sign up for a free account in less than 30 seconds</p>
                 </div>
-                <div class="category-card">
-                    <i class="fas fa-laptop"></i>
-                    <h3>Electronics</h3>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Shop Through Us</h3>
+                    <p>Click through to your favorite stores or use our browser extension</p>
                 </div>
-                <div class="category-card">
-                    <i class="fas fa-home"></i>
-                    <h3>Home & Garden</h3>
-                </div>
-                <div class="category-card">
-                    <i class="fas fa-utensils"></i>
-                    <h3>Food & Dining</h3>
-                </div>
-                <div class="category-card">
-                    <i class="fas fa-plane"></i>
-                    <h3>Travel</h3>
-                </div>
-                <div class="category-card">
-                    <i class="fas fa-heartbeat"></i>
-                    <h3>Health & Beauty</h3>
-                </div>
-                <div class="category-card">
-                    <i class="fas fa-gamepad"></i>
-                    <h3>Entertainment</h3>
-                </div>
-                <div class="category-card">
-                    <i class="fas fa-car"></i>
-                    <h3>Automotive</h3>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Get Cash Back</h3>
+                    <p>Earn a percentage of your purchase back in cash</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Featured Stores -->
+    <section class="featured-stores">
+        <div class="container">
+            <h2 class="section-title">Featured Stores</h2>
+            <div class="stores-grid">
+                <div class="store-card">
+                    <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="Amazon">
+                    </div>
+                    <h3>Amazon</h3>
+                    <div class="cashback-badge">Up to 10% Cash Back</div>
+                </div>
+                <div class="store-card">
+                    <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Apple_logo_black.svg/1200px-Apple_logo_black.svg.png" alt="Apple">
+                    </div>
+                    <h3>Apple</h3>
+                    <div class="cashback-badge">Up to 6% Cash Back</div>
+                </div>
+                <div class="store-card">
+                    <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Walmart_Logo.svg/2560px-Walmart_Logo.svg.png" alt="Walmart">
+                    </div>
+                    <h3>Walmart</h3>
+                    <div class="cashback-badge">Up to 5% Cash Back</div>
+                </div>
+                <div class="store-card">
+                    <div class="store-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Starbucks_logo.svg/1200px-Starbucks_logo.svg.png" alt="Starbucks">
+                    </div>
+                    <h3>Starbucks</h3>
+                    <div class="cashback-badge">Up to 8% Cash Back</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
     <section class="deals">
         <div class="container">
             <h2 class="section-title">Today's Top Deals</h2>
-            <div class="deal-grid">
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="deal-content">
+                        <div class="deal-store">Target</div>
+                        <p class="deal-description">Extra 15% off electronics with code ELECTRO15</p>
+                        <div class="deal-actions">
+                            <span class="cashback-badge">5% Cash Back</span>
+                            <button class="btn btn-primary">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="deal-card">
                     <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
                     <div class="deal-content">
-                        <div class="deal-brand">Nike</div>
-                        <h3 class="deal-title">30% Off All Running Shoes</h3>
-                        <div class="deal-code">RUN30</div>
-                        <div class="deal-expiry">Expires: 12/15/2023</div>
+                        <div class="deal-store">Nike</div>
+                        <p class="deal-description">25% off clearance items with code CLEAR25</p>
                         <div class="deal-actions">
-                            <button class="btn btn-primary">Get Deal</button>
-                            <button class="btn btn-outline">Save</button>
+                            <span class="cashback-badge">8% Cash Back</span>
+                            <button class="btn btn-primary">Shop Now</button>
                         </div>
                     </div>
                 </div>
-                
                 <div class="deal-card">
-                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1563018092-37d6cc1e783f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
                     <div class="deal-content">
-                        <div class="deal-brand">Best Buy</div>
-                        <h3 class="deal-title">$100 Off Select Laptops</h3>
-                        <div class="deal-code">LAPTOP100</div>
-                        <div class="deal-expiry">Expires: 11/30/2023</div>
+                        <div class="deal-store">Macy's</div>
+                        <p class="deal-description">Extra 20% off home goods and furniture</p>
                         <div class="deal-actions">
-                            <button class="btn btn-primary">Get Deal</button>
-                            <button class="btn btn-outline">Save</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="deal-card">
-                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1566474351351-5dd84d975441?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
-                    <div class="deal-content">
-                        <div class="deal-brand">Amazon</div>
-                        <h3 class="deal-title">20% Off Home Essentials</h3>
-                        <div class="deal-code">HOME20</div>
-                        <div class="deal-expiry">Expires: 12/10/2023</div>
-                        <div class="deal-actions">
-                            <button class="btn btn-primary">Get Deal</button>
-                            <button class="btn btn-outline">Save</button>
+                            <span class="cashback-badge">6% Cash Back</span>
+                            <button class="btn btn-primary">Shop Now</button>
                         </div>
                     </div>
                 </div>
@@ -550,147 +601,96 @@
         </div>
     </section>
 
-    <section class="popular-brands">
+    <!-- App Download -->
+    <section class="app-download">
         <div class="container">
-            <h2 class="section-title">Popular Brands</h2>
-            <div class="brand-grid">
-                <div class="brand-card">
-                    <img src="https://logos-world.net/wp-content/uploads/2020/04/Amazon-Logo.png" alt="Amazon">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Walmart_logo.svg/1280px-Walmart_logo.svg.png" alt="Walmart">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Apple_logo_black.svg/1200px-Apple_logo_black.svg.png" alt="Apple">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Nike_logo.png/1200px-Nike_logo.png" alt="Nike">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Starbucks_logo.svg/1200px-Starbucks_logo.svg.png" alt="Starbucks">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Target_Corporation_logo_%28vector%29.svg/1200px-Target_Corporation_logo_%28vector%29.svg.png" alt="Target">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/H%26M-Logo.svg/1280px-H%26M-Logo.svg.png" alt="H&M">
-                </div>
-                <div class="brand-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/1200px-Logo_NIKE.svg.png" alt="Nike">
+            <div class="app-content">
+                <h2>Get Cash Back On The Go</h2>
+                <p>Download our mobile app to never miss a cash back opportunity</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-apple fa-2x"></i>
+                        <div>
+                            <small>Download on the</small>
+                            <div>App Store</div>
+                        </div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-google-play fa-2x"></i>
+                        <div>
+                            <small>Get it on</small>
+                            <div>Google Play</div>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="newsletter">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2>Never Miss a Deal Again!</h2>
-                <p>Subscribe to our newsletter and get the latest discounts delivered to your inbox.</p>
-                <form class="newsletter-form">
-                    <input type="email" class="newsletter-input" placeholder="Your email address">
-                    <button type="submit" class="newsletter-btn">Subscribe</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
+    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>DealFinder</h3>
-                    <ul>
+                    <h3>CashBackHub</h3>
+                    <ul class="footer-links">
                         <li><a href="#">About Us</a></li>
-                        <li><a href="#">How It Works</a></li>
-                        <li><a href="#">Contact Us</a></li>
                         <li><a href="#">Careers</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Categories</h3>
-                    <ul>
-                        <li><a href="#">Fashion</a></li>
-                        <li><a href="#">Electronics</a></li>
-                        <li><a href="#">Home & Garden</a></li>
-                        <li><a href="#">Travel</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Help</h3>
-                    <ul>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
                         <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Cash Back Info</a></li>
+                        <li><a href="#">Payment Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
                         <li><a href="#">Terms of Service</a></li>
                         <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Do Not Sell My Info</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Connect With Us</h3>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
-                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 DealFinder. All rights reserved. Discounts and offers are subject to change.</p>
+                <p>&copy; 2023 CashBackHub. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Copy discount code functionality
-        document.querySelectorAll('.deal-code').forEach(code => {
-            code.addEventListener('click', function() {
-                const textArea = document.createElement('textarea');
-                textArea.value = this.textContent;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                
-                // Visual feedback
-                const originalText = this.textContent;
-                this.textContent = 'Copied!';
-                this.style.background = '#2ecc71';
-                this.style.color = 'white';
-                
-                setTimeout(() => {
-                    this.textContent = originalText;
-                    this.style.background = '';
-                    this.style.color = '';
-                }, 1500);
+        // Simple functionality for demonstration
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('You would be redirected to the store to shop and earn cash back!');
             });
         });
-        
-        // Search functionality
-        document.querySelector('.search-btn').addEventListener('click', function() {
-            const searchTerm = document.querySelector('.search-box').value;
+
+        document.querySelector('.search-bar button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-bar input').value;
             if (searchTerm.trim() !== '') {
                 alert(`Searching for: ${searchTerm}`);
-                // In a real implementation, this would filter the deals
             }
         });
-        
-        // Category filtering
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const category = this.querySelector('h3').textContent;
-                alert(`Filtering by category: ${category}`);
-                // In a real implementation, this would filter the deals by category
-            });
-        });
-        
-        // Brand filtering
-        document.querySelectorAll('.brand-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const brand = this.querySelector('img').alt;
-                alert(`Showing deals for: ${brand}`);
-                // In a real implementation, this would filter the deals by brand
-            });
+
+        // Join Now button functionality
+        document.querySelector('.hero-buttons .btn-light').addEventListener('click', function() {
+            alert('Redirecting to sign up page...');
         });
     </script>
 </body>
