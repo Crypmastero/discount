@@ -1,583 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>CrypMastero — Crypto Help, Scam Recovery & Trading Education</title>
-  <meta name="description" content="CrypMastero provides expert crypto help & support, scam recovery guidance, wallet assistance, and trading education. Trusted resources and practical help for crypto users worldwide." />
-  <meta name="keywords" content="crypto help, crypto recovery, wallet recovery, scam recovery, trading education, crypto support" />
-  <meta property="og:title" content="CrypMastero — Crypto Help, Scam Recovery & Trading Education">
-  <meta property="og:description" content="Get professional crypto help, scam recovery guidance, wallet & exchange support, and trading education from CrypMastero.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://crypmastero.com">
-  <meta property="og:image" content="https://yourdomain.com/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- AOS & Animate.css for effects -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-  <style>
-    /* Theme colors like reference — dark bluish teal gradient */
-    :root{
-      --bg-1:#06121a;
-      --bg-2:#07232d;
-      --accent:#00f0b4;
-      --muted:#9aa4ad;
-      --card:#0f1720;
-      --glass: rgba(255,255,255,0.03);
-    }
-    html,body { height:100%; }
-    body {
-      background: radial-gradient(ellipse at 10% 10%, #071725 0%, #041019 25%, #06121a 60%, #02060a 100%), linear-gradient(180deg,#06121a 0%, #021018 100%);
-      color: #d8e1e6;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    .glow { color:var(--accent); text-shadow: 0 0 18px rgba(0,240,180,0.12); }
-    .card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); box-shadow:0 6px 18px rgba(0,0,0,0.6); }
-    .small-muted{ color:var(--muted); }
-    .sparkline { width:100%; height:36px; display:block; }
-    /* form input dark */
-    input[type="text"], input[type="email"], input[type="tel"], textarea, select, input[type="number"] {
-      background: #0b1116;
-      border: 1px solid rgba(255,255,255,0.04);
-      color: #fcfcfc; /* FormSubmit expects black text in inputs for their default styling; but we style wrappers visually */
-    }
-    /* override default select arrow color for dark theme */
-    select { -webkit-appearance:none; -moz-appearance:none; appearance:none; padding-right:1rem; }
-
-    /* responsive tweak to keep selects inside */
-    .flex-input { min-width: 0; } 
-    .truncate-select { max-width: 110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
-    /* accessible focus */
-    a:focus, button:focus, input:focus, textarea:focus, select:focus { outline: 2px solid rgba(0,240,180,0.14); outline-offset: 2px; }
-
-    /* tiny helper for coin change */
-    .positive { color: #27c36a; }
-    .negative { color: #ff6b6b; }
-  </style>
-
-  <!-- JSON-LD Organization -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Organization",
-    "name":"CrypMastero",
-    "url":"https://crypmastero.com",
-    "logo":"https://yourdomain.com/logo.png",
-    "sameAs":[
-      "https://twitter.com/",
-      "https://linkedin.com/"
-    ],
-    "contactPoint":{
-      "@type":"ContactPoint",
-      "telephone":"+1-800-555-0123",
-      "contactType":"customer support",
-      "areaServed":"US",
-      "availableLanguage":["English"]
-    }
-  }
-  </script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealFinder - Discounts & Vouchers for US & Canada</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--light);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: #2980b9;
+        }
+        
+        .categories {
+            padding: 2rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .category-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .category-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .deals {
+            padding: 3rem 0;
+        }
+        
+        .deal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .deal-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .deal-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .deal-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .deal-content {
+            padding: 1.5rem;
+        }
+        
+        .deal-brand {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .deal-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .deal-code {
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .deal-code:hover {
+            background: #dfe6e9;
+        }
+        
+        .deal-expiry {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .deal-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .popular-brands {
+            padding: 3rem 0;
+            background: white;
+        }
+        
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .brand-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .brand-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .brand-card img {
+            max-width: 100%;
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        .newsletter {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background: #1a252f;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+            
+            .deal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .brand-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-  <!-- HEADER -->
-  <header class="sticky top-0 z-50 backdrop-blur-md py-4">
-    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- simple logo mark -->
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" class="glow" aria-hidden>
-          <rect x="2" y="2" width="20" height="20" rx="6" fill="transparent" stroke="url(#g1)" stroke-width="1.5"></rect>
-          <defs>
-            <linearGradient id="g1" x1="0" x2="1">
-              <stop offset="0" stop-color="#00ffd1"/>
-              <stop offset="1" stop-color="#00a5ff"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <div>
-          <div class="text-xl font-extrabold glow">CrypMastero</div>
-          <div class="text-sm small-muted -mt-1">Crypto Help · Recovery · Education</div>
-        </div>
-      </div>
-
-      <!-- Toll-free always visible -->
-      <div class="ml-4">
-        <a href="tel:+18005550123" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border" style="border-color:rgba(0,240,180,0.12); background:rgba(255,255,255,0.01);">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:var(--accent)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h6l2 5-2.5 1.5a11.042 11.042 0 005 5L17 19l5 2v-6a2 2 0 00-2-2h-1"></path></svg>
-          <span class="text-sm" style="color:var(--accent)">📞 +1 (800) 555-0123</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <main>
-    <section class="py-20">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div data-aos="fade-right">
-          <h1 class="text-4xl md:text-5xl font-extrabold glow leading-tight">Crypto Help & Scam Recovery — Practical Support and Trading Education</h1>
-          <p class="text-gray-300 mt-4 max-w-xl">
-            CrypMastero provides trusted guidance for recovering lost crypto, restoring wallet access, resolving exchange issues, and learning secure trading practices. Expert-led investigations and educational resources for informed crypto users.
-          </p>
-
-          <div class="mt-6 flex flex-col sm:flex-row gap-3">
-            <a href="#contact-top" class="inline-flex items-center gap-3 bg-gradient-to-r from-teal-400 to-blue-400 text-black px-5 py-3 rounded-lg font-semibold shadow hover:opacity-95">
-              Get Support
-            </a>
-            <a href="#market" class="inline-flex items-center gap-3 border px-5 py-3 rounded-lg text-sm small-muted" style="border-color:rgba(255,255,255,0.04)">
-              View Live Market
-            </a>
-          </div>
-
-          <div class="mt-8 grid grid-cols-2 gap-4">
-            <div class="card p-4 rounded-lg">
-              <div class="text-sm small-muted">Recovery Success Rate</div>
-              <div class="text-xl font-semibold">Case-by-case</div>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tags"></i>
+                    <span>DealFinder</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">All Deals</a></li>
+                        <li><a href="#">Stores</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </nav>
             </div>
-            <div class="card p-4 rounded-lg">
-              <div class="text-sm small-muted">Avg. Response Time</div>
-              <div class="text-xl font-semibold">24–48 hours</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Find the Best Discounts & Vouchers</h1>
+            <p>Save money on top brands across the United States and Canada with our exclusive deals and promo codes</p>
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search for brands, products, or categories...">
+                <button class="search-btn"><i class="fas fa-search"></i> Search</button>
             </div>
-          </div>
         </div>
+    </section>
 
-        <!-- Contact Form (top) -->
-        <div id="contact-top" data-aos="fade-left" class="w-full">
-          <div class="card p-6 rounded-2xl shadow-lg">
-            <h3 class="font-bold text-xl mb-2 glow">Request Assistance — Free Case Evaluation</h3>
-            <p class="small-muted text-sm mb-4">Provide basic details and our team will reach out within 24–48 hours.</p>
-            <form action="https://formsubmit.co/shivparvatishankar@gmail.com" method="POST" class="space-y-3" novalidate>
-              <input type="hidden" name="_captcha" value="false">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input name="name" type="text" placeholder="Full name" aria-label="Full name" required class="p-3 rounded-md w-full" />
-                <input name="email" type="email" placeholder="Email address" aria-label="Email address" required class="p-3 rounded-md w-full" />
-              </div>
-              <div>
-                <input name="phone" type="tel" placeholder="Phone (optional)" aria-label="Phone" class="p-3 rounded-md w-full" />
-              </div>
-              <div>
-                <select name="issue_type" aria-label="Issue type" class="p-3 rounded-md w-full">
-                  <option>Issue type — select</option>
-                  <option>Scam/Phishing</option>
-                  <option>Lost Wallet / Seed</option>
-                  <option>Exchange Issue</option>
-                  <option>Trading Guidance</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
-                <textarea name="message" rows="4" placeholder="Briefly describe your situation" aria-label="Message" required class="p-3 rounded-md w-full"></textarea>
-              </div>
-              <div class="flex gap-3">
-                <button type="submit" class="flex-1 bg-gradient-to-r from-teal-400 to-blue-400 text-black px-4 py-3 rounded-md font-semibold">Submit & Request Review</button>
-                <a href="mailto:shivparvatishankar@gmail.com" class="inline-flex items-center px-4 py-3 border rounded-md small-muted" style="border-color:rgba(255,255,255,0.04)">Email Us</a>
-              </div>
-              <p class="text-xs small-muted mt-2">By submitting you agree to our <a href="#" class="text-teal-300 underline">Privacy Policy</a>.</p>
-            </form>
-          </div>
-
-          <!-- Quick converter (compact) -->
-          <div class="mt-6 card p-4 rounded-lg">
-            <h4 class="font-semibold mb-2">Instant Converter (USD ↔ Crypto)</h4>
-            <div class="grid grid-cols-1 gap-3">
-              <div class="flex items-center gap-3">
-                <input id="convertLeft" type="number" inputmode="decimal" placeholder="0.00" class="flex-1 p-2 rounded-md" />
-                <select id="convertLeftUnit" class="truncate-select p-2 rounded-md">
-                  <option value="usd">USD</option>
-                </select>
-              </div>
-              <div class="text-center text-sm small-muted">⇅</div>
-              <div class="flex items-center gap-3">
-                <input id="convertRight" type="number" inputmode="decimal" placeholder="0.00" class="flex-1 p-2 rounded-md" />
-                <select id="convertRightUnit" class="truncate-select p-2 rounded-md"></select>
-              </div>
-              <div class="text-xs small-muted">Prices via CoinGecko - updates every 60s</div>
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Fashion</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Home & Garden</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food & Dining</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-plane"></i>
+                    <h3>Travel</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Health & Beauty</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Entertainment</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Automotive</h3>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- MARKET TRENDS - live (top 250 coins) -->
-    <section id="market" class="py-12">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <h2 class="text-2xl font-bold glow">Live Market Trends</h2>
-            <p class="small-muted text-sm">Real-time prices for the top cryptocurrencies (USD)</p>
-          </div>
-          <div class="text-sm small-muted">Auto-refresh: <span id="refreshTicker">—</span></div>
-        </div>
-
-        <!-- search & filter -->
-        <div class="flex flex-col md:flex-row gap-3 mb-6 items-center">
-          <input id="marketSearch" type="search" placeholder="Search coin (name or symbol)" class="p-3 rounded-md flex-1 bg-[#08121a]" />
-          <select id="marketFilter" class="p-3 rounded-md" style="max-width:12rem;">
-            <option value="market_cap_desc">Top by market cap</option>
-            <option value="price_desc">Price: High → Low</option>
-            <option value="price_asc">Price: Low → High</option>
-            <option value="change_desc">24h change: High → Low</option>
-          </select>
-          <button id="refreshBtn" class="px-4 py-2 rounded-md bg-[#102226] border" style="border-color:rgba(255,255,255,0.03)">Refresh</button>
-        </div>
-
-        <div id="marketGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-
-        <div class="mt-6 text-sm small-muted">
-          Showing up to top 250 coins — data provided by CoinGecko (no API key required).
-        </div>
-      </div>
-    </section>
-
-    <!-- WHO WE ARE (detail) -->
-    <section class="py-16 bg-[#071523]">
-      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div data-aos="fade-right">
-          <h3 class="text-2xl font-bold glow mb-4">Who We Are</h3>
-          <p class="text-gray-300 mb-4">CrypMastero is a dedicated team of blockchain analysts, security specialists, and trading educators. We combine on-chain investigation with practical guidance to help individuals and organizations safely navigate crypto incidents.</p>
-          <ul class="space-y-2 text-sm small-muted">
-            <li>• Blockchain forensics & tracing</li>
-            <li>• Wallet recovery strategies</li>
-            <li>• Exchange dispute support & documentation</li>
-            <li>• Educational workshops and resources</li>
-          </ul>
-        </div>
-        <div data-aos="fade-left" class="space-y-3">
-          <div class="card p-4 rounded-lg">
-            <h4 class="font-semibold">Trusted Methodology</h4>
-            <p class="small-muted text-sm">Documentation, chain analysis, partner coordination, and legal channels when needed.</p>
-          </div>
-          <div class="card p-4 rounded-lg">
-            <h4 class="font-semibold">Privacy & Compliance</h4>
-            <p class="small-muted text-sm">All cases are handled with confidentiality. We do not request seed phrases — we guide you on safe recovery steps.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES (detail) -->
-    <section class="py-16">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h3 class="text-2xl font-bold glow mb-8">What We Provide</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="card p-6 rounded-xl" data-aos="fade-up">
-            <!-- svg icon -->
-            <svg class="mx-auto mb-3" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--accent)">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v8M8 12h8" />
-            </svg>
-            <h4 class="font-semibold mb-2">Scam Investigation</h4>
-            <p class="small-muted text-sm">Trace transaction flows and identify receiving addresses, mixing and centralized touchpoints.</p>
-          </div>
-          <div class="card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="100">
-            <svg class="mx-auto mb-3" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--accent)">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11c0-2.21 1.343-4 3-4s3 1.79 3 4M7 7v10" />
-            </svg>
-            <h4 class="font-semibold mb-2">Wallet Support</h4>
-            <p class="small-muted text-sm">Guidance for hardware & software wallets, seed management, and account restoration steps.</p>
-          </div>
-          <div class="card p-6 rounded-xl" data-aos="fade-up" data-aos-delay="200">
-            <svg class="mx-auto mb-3" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--accent)">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7h18M3 12h18M3 17h18" />
-            </svg>
-            <h4 class="font-semibold mb-2">Exchange Assistance</h4>
-            <p class="small-muted text-sm">Documentation, ticket support templates, and escalation assistance for most major exchanges.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS (detailed) -->
-    <section class="py-16 bg-[#071523]">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h3 class="text-2xl font-bold glow mb-6">How We Work</h3>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="card p-5 rounded-lg"><h4 class="font-semibold mb-2">1. Intake</h4><p class="small-muted text-sm">Secure data collection and verification.</p></div>
-          <div class="card p-5 rounded-lg"><h4 class="font-semibold mb-2">2. Trace</h4><p class="small-muted text-sm">On-chain analytics to map movements.</p></div>
-          <div class="card p-5 rounded-lg"><h4 class="font-semibold mb-2">3. Coordinate</h4><p class="small-muted text-sm">Work with exchanges & partners when applicable.</p></div>
-          <div class="card p-5 rounded-lg"><h4 class="font-semibold mb-2">4. Recover</h4><p class="small-muted text-sm">Execute recovery plan & reporting.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="py-16">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h3 class="text-2xl font-bold glow mb-6">Testimonials</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="card p-6 rounded-xl">
-            <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&h=200&w=200" alt="testimonial photo">
-            <p class="small-muted italic">"Efficient and professional. CrypMastero walked me through every step."</p>
-            <div class="mt-3 font-semibold">— Alex G.</div>
-          </div>
-          <div class="card p-6 rounded-xl">
-            <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&h=200&w=200" alt="testimonial photo">
-            <p class="small-muted italic">"They recovered funds that I thought were gone forever."</p>
-            <div class="mt-3 font-semibold">— Maria H.</div>
-          </div>
-          <div class="card p-6 rounded-xl">
-            <img class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&h=200&w=200" alt="testimonial photo">
-            <p class="small-muted italic">"Clear communication and expert knowledge."</p>
-            <div class="mt-3 font-semibold">— Dev K.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="py-16 bg-[#071523]">
-      <div class="max-w-4xl mx-auto px-6">
-        <h3 class="text-2xl font-bold glow mb-6 text-center">Frequently Asked Questions</h3>
-        <div class="space-y-4">
-          <details class="card p-4 rounded-lg"><summary class="font-semibold">Can you recover stolen crypto?</summary><div class="small-muted mt-2">We use forensic tools to trace funds and coordinate with exchanges and partners. Recovery depends on various factors.</div></details>
-          <details class="card p-4 rounded-lg"><summary class="font-semibold">Will you ask for my seed phrase?</summary><div class="small-muted mt-2">No — we NEVER ask for full seed phrases. We provide safe guidance and technical steps that protect your assets.</div></details>
-          <details class="card p-4 rounded-lg"><summary class="font-semibold">How long does recovery take?</summary><div class="small-muted mt-2">Timeline varies from days to months depending on complexity and third-party cooperation.</div></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT (duplicate CTA near bottom) -->
-    <section id="contact-bottom" class="py-16">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h3 class="text-2xl font-bold glow mb-4">Need Help Now?</h3>
-        <p class="small-muted mb-6">Submit your case for a free evaluation — we will review and respond.</p>
-        <div class="max-w-3xl mx-auto">
-          <form action="https://formsubmit.co/shivparvatishankar@gmail.com" method="POST" class="card p-6 rounded-xl space-y-3">
-            <input type="hidden" name="_captcha" value="false">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input name="name" type="text" placeholder="Full name" required class="p-3 rounded-md" />
-              <input name="email" type="email" placeholder="Email address" required class="p-3 rounded-md" />
+    <section class="deals">
+        <div class="container">
+            <h2 class="section-title">Today's Top Deals</h2>
+            <div class="deal-grid">
+                <div class="deal-card">
+                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="deal-content">
+                        <div class="deal-brand">Nike</div>
+                        <h3 class="deal-title">30% Off All Running Shoes</h3>
+                        <div class="deal-code">RUN30</div>
+                        <div class="deal-expiry">Expires: 12/15/2023</div>
+                        <div class="deal-actions">
+                            <button class="btn btn-primary">Get Deal</button>
+                            <button class="btn btn-outline">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-card">
+                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="deal-content">
+                        <div class="deal-brand">Best Buy</div>
+                        <h3 class="deal-title">$100 Off Select Laptops</h3>
+                        <div class="deal-code">LAPTOP100</div>
+                        <div class="deal-expiry">Expires: 11/30/2023</div>
+                        <div class="deal-actions">
+                            <button class="btn btn-primary">Get Deal</button>
+                            <button class="btn btn-outline">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-card">
+                    <div class="deal-image" style="background-image: url('https://images.unsplash.com/photo-1566474351351-5dd84d975441?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="deal-content">
+                        <div class="deal-brand">Amazon</div>
+                        <h3 class="deal-title">20% Off Home Essentials</h3>
+                        <div class="deal-code">HOME20</div>
+                        <div class="deal-expiry">Expires: 12/10/2023</div>
+                        <div class="deal-actions">
+                            <button class="btn btn-primary">Get Deal</button>
+                            <button class="btn btn-outline">Save</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <textarea name="message" rows="4" placeholder="Brief summary of your issue" required class="p-3 rounded-md w-full"></textarea>
-            <div class="flex gap-3">
-              <button class="flex-1 bg-gradient-to-r from-teal-400 to-blue-400 text-black px-4 py-3 rounded-md font-semibold">Request Evaluation</button>
-              <a href="tel:+18005550123" class="px-4 py-3 rounded-md border small-muted" style="border-color:rgba(255,255,255,0.04)">Call: +1 (800) 555-0123</a>
-            </div>
-          </form>
         </div>
-      </div>
     </section>
 
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-[#021018] border-t border-gray-800 py-10 mt-10">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div>
-        <div class="text-xl font-bold glow">CrypMastero</div>
-        <p class="small-muted mt-2">Professional crypto help, scam recovery guidance, and trading education.</p>
-      </div>
-      <div>
-        <div class="font-semibold text-white mb-2">Quick Links</div>
-        <ul class="small-muted space-y-1">
-          <li><a href="#market" class="hover:text-teal-300">Live Market</a></li>
-          <li><a href="#services" class="hover:text-teal-300">Services</a></li>
-          <li><a href="#contact-top" class="hover:text-teal-300">Get Support</a></li>
-          <li><a href="#faq" class="hover:text-teal-300">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="font-semibold text-white mb-2">Legal & Contact</div>
-        <ul class="small-muted space-y-1">
-          <li><a href="#" class="hover:text-teal-300">Disclaimer</a></li>
-          <li><a href="#" class="hover:text-teal-300">Privacy Policy</a></li>
-          <li><a href="#" class="hover:text-teal-300">Terms & Conditions</a></li>
-          <li class="mt-2">Email: <a href="mailto:shivparvatishankar@gmail.com" class="hover:text-teal-300">shivparvatishankar@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-6 text-center mt-8 small-muted">© 2025 CrypMastero — All rights reserved.</div>
-  </footer>
-
-  <!-- Scripts: AOS, CoinGecko market fetch + converter + UI logic -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({ duration: 700, once: true });
-  </script>
-
-  <script>
-  // --- Helper: SVG sparkline builder from sparkline array (7d) ---
-  function sparklineSVG(values, w=120, h=36, stroke='#00f0b4') {
-    if(!values || values.length===0) return '';
-    // normalize
-    const min = Math.min(...values), max = Math.max(...values);
-    const span = max - min || 1;
-    const step = w / (values.length - 1);
-    const points = values.map((v, i) => {
-      const x = i * step;
-      const y = h - ((v - min) / span) * h;
-      return `${x},${y}`;
-    });
-    const path = 'M' + points.join(' L ');
-    const svg = `<svg class="sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="${path}" fill="none" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>`;
-    return svg;
-  }
-
-  // --- Market fetch & UI ---
-  const marketGrid = document.getElementById('marketGrid');
-  const marketSearch = document.getElementById('marketSearch');
-  const marketFilter = document.getElementById('marketFilter');
-  const refreshBtn = document.getElementById('refreshBtn');
-  const refreshTicker = document.getElementById('refreshTicker');
-
-  let coinList = []; // will hold fetched coins (top 250)
-  let prices = {}; // id -> current_price
-
-  async function fetchMarket(per_page=250) {
-    try {
-      refreshTicker.textContent = 'loading...';
-      const endpoint = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${per_page}&page=1&sparkline=true&price_change_percentage=24h`;
-      const res = await fetch(endpoint);
-      const data = await res.json();
-      coinList = data;
-      // populate prices map
-      prices = {};
-      data.forEach(c => { prices[c.id] = c.current_price; });
-      renderMarket(data);
-      refreshTicker.textContent = new Date().toLocaleTimeString();
-    } catch (e) {
-      console.error('Market fetch failed', e);
-      refreshTicker.textContent = 'error';
-    }
-  }
-
-  function renderMarket(data) {
-    // filter by search
-    const q = marketSearch.value?.toLowerCase()?.trim();
-    let filtered = data;
-    if (q) {
-      filtered = data.filter(c => c.name.toLowerCase().includes(q) || c.symbol.toLowerCase() === q);
-    }
-
-    // sort depending on filter
-    const filter = marketFilter.value;
-    if (filter === 'price_desc') filtered = filtered.sort((a,b)=>b.current_price - a.current_price);
-    else if (filter === 'price_asc') filtered = filtered.sort((a,b)=>a.current_price - b.current_price);
-    else if (filter === 'change_desc') filtered = filtered.sort((a,b)=> (b.price_change_percentage_24h || 0) - (a.price_change_percentage_24h || 0));
-    // else default is market_cap_desc from API
-
-    marketGrid.innerHTML = '';
-    filtered.forEach(coin => {
-      const change = coin.price_change_percentage_24h;
-      const changeClass = (change >= 0) ? 'positive' : 'negative';
-      const spark = coin.sparkline_in_7d?.price ? sparklineSVG(coin.sparkline_in_7d.price, 140, 36, (change >= 0 ? '#27c36a' : '#ff6b6b')) : '';
-      const card = document.createElement('article');
-      card.className = 'card p-4 rounded-lg';
-      card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img src="${coin.image}" alt="${coin.name}" class="w-8 h-8 rounded-full" loading="lazy">
-            <div>
-              <div class="font-semibold">${coin.name}</div>
-              <div class="text-xs small-muted">${coin.symbol.toUpperCase()}</div>
+    <section class="popular-brands">
+        <div class="container">
+            <h2 class="section-title">Popular Brands</h2>
+            <div class="brand-grid">
+                <div class="brand-card">
+                    <img src="https://logos-world.net/wp-content/uploads/2020/04/Amazon-Logo.png" alt="Amazon">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Walmart_logo.svg/1280px-Walmart_logo.svg.png" alt="Walmart">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Apple_logo_black.svg/1200px-Apple_logo_black.svg.png" alt="Apple">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Nike_logo.png/1200px-Nike_logo.png" alt="Nike">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Starbucks_logo.svg/1200px-Starbucks_logo.svg.png" alt="Starbucks">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Target_Corporation_logo_%28vector%29.svg/1200px-Target_Corporation_logo_%28vector%29.svg.png" alt="Target">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/H%26M-Logo.svg/1280px-H%26M-Logo.svg.png" alt="H&M">
+                </div>
+                <div class="brand-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/1200px-Logo_NIKE.svg.png" alt="Nike">
+                </div>
             </div>
-          </div>
-          <div class="text-right">
-            <div class="font-semibold">$${Number(coin.current_price).toLocaleString()}</div>
-            <div class="${changeClass} text-sm">${change ? change.toFixed(2) + '%' : '—'}</div>
-          </div>
         </div>
-        <div class="mt-3">${spark}</div>
-      `;
-      marketGrid.appendChild(card);
-    });
-  }
+    </section>
 
-  // initial fetch
-  fetchMarket(250);
-  // refresh interval (60s)
-  const MARKET_REFRESH_MS = 60000;
-  setInterval(() => fetchMarket(250), MARKET_REFRESH_MS);
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Never Miss a Deal Again!</h2>
+                <p>Subscribe to our newsletter and get the latest discounts delivered to your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address">
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
-  // UI events
-  marketSearch.addEventListener('input', () => renderMarket(coinList));
-  marketFilter.addEventListener('change', () => renderMarket(coinList));
-  refreshBtn.addEventListener('click', () => fetchMarket(250));
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DealFinder</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Home & Garden</a></li>
+                        <li><a href="#">Travel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 DealFinder. All rights reserved. Discounts and offers are subject to change.</p>
+            </div>
+        </div>
+    </footer>
 
-  // --- Converter: bi-directional USD <-> Crypto ---
-  const convertLeft = document.getElementById('convertLeft');
-  const convertLeftUnit = document.getElementById('convertLeftUnit');
-  const convertRight = document.getElementById('convertRight');
-  const convertRightUnit = document.getElementById('convertRightUnit');
-
-  // populate crypto select options (USD + coins)
-  function populateConverters() {
-    // left unit: keep USD only for simplicity
-    // right unit: all coins
-    convertRightUnit.innerHTML = '';
-    // add a default empty option
-    const placeholderOpt = document.createElement('option');
-    placeholderOpt.value = '';
-    placeholderOpt.textContent = 'Select coin';
-    placeholderOpt.disabled = true;
-    placeholderOpt.selected = true;
-    convertRightUnit.appendChild(placeholderOpt);
-
-    coinList.forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c.id;
-      opt.textContent = `${c.name} (${c.symbol.toUpperCase()})`;
-      convertRightUnit.appendChild(opt);
-    });
-  }
-
-  // wait for coinList then populate
-  const populateInterval = setInterval(() => {
-    if (coinList && coinList.length > 0) {
-      populateConverters();
-      clearInterval(populateInterval);
-    }
-  }, 300);
-
-  // helper: format
-  function fmt(n) { return Number(n).toLocaleString(undefined, {maximumFractionDigits:8}); }
-
-  // when user types on left (USD) -> update crypto
-  convertLeft.addEventListener('input', () => {
-    const usd = parseFloat(convertLeft.value);
-    const coinId = convertRightUnit.value;
-    if (!coinId || isNaN(usd)) { convertRight.value = ''; return; }
-    const price = prices[coinId];
-    if (!price) return;
-    const qty = usd / price;
-    convertRight.value = qty ? qty : '';
-  });
-
-  // when user types on right (crypto) -> update USD
-  convertRight.addEventListener('input', () => {
-    const qty = parseFloat(convertRight.value);
-    const coinId = convertRightUnit.value;
-    if (!coinId || isNaN(qty)) { convertLeft.value = ''; return; }
-    const price = prices[coinId];
-    if (!price) return;
-    const usd = qty * price;
-    convertLeft.value = usd ? usd.toFixed(2) : '';
-  });
-
-  // when coin selection changes -> recalc if values present
-  convertRightUnit.addEventListener('change', () => {
-    // try recalc with whichever side has value
-    if (convertLeft.value) {
-      convertLeft.dispatchEvent(new Event('input'));
-    } else if (convertRight.value) {
-      convertRight.dispatchEvent(new Event('input'));
-    }
-  });
-
-  // ensure selects remain inside their boxes on small screens (flex helpers)
-  // nothing else needed here
-
-  </script>
-
+    <script>
+        // Copy discount code functionality
+        document.querySelectorAll('.deal-code').forEach(code => {
+            code.addEventListener('click', function() {
+                const textArea = document.createElement('textarea');
+                textArea.value = this.textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Visual feedback
+                const originalText = this.textContent;
+                this.textContent = 'Copied!';
+                this.style.background = '#2ecc71';
+                this.style.color = 'white';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                    this.style.color = '';
+                }, 1500);
+            });
+        });
+        
+        // Search functionality
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box').value;
+            if (searchTerm.trim() !== '') {
+                alert(`Searching for: ${searchTerm}`);
+                // In a real implementation, this would filter the deals
+            }
+        });
+        
+        // Category filtering
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h3').textContent;
+                alert(`Filtering by category: ${category}`);
+                // In a real implementation, this would filter the deals by category
+            });
+        });
+        
+        // Brand filtering
+        document.querySelectorAll('.brand-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const brand = this.querySelector('img').alt;
+                alert(`Showing deals for: ${brand}`);
+                // In a real implementation, this would filter the deals by brand
+            });
+        });
+    </script>
 </body>
 </html>
-
